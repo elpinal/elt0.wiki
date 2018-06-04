@@ -1,4 +1,17 @@
 We present informally the rough syntax of ELT0 using Extended Backus-Naur Form (EBNF).
+
+## Lexical structure
+
+```
+register r ::= "R0" | ... | "R255"
+label    l ::= small_letter { letter | digit }
+word     w ::= 32-bit unsigned integer
+        w8 ::= 8-bit unsigned integer
+       w3↑ ::= 3-bit integer within the range of 1 to 8
+```
+
+## Grammar
+
 ```
 program P ::= { B }
 block   B ::= l "Code" E ":" { ι } "halt"
@@ -13,14 +26,11 @@ instruction ι ::= "mov" r o
                 | "shl" r n n
                 | "shr" r n n
                 | "if" r p
-                | "salloc" w
-                | "sfree" w
-                | "sld" r w
-                | "sst" w o
+                | "salloc" w3↑
+                | "sfree" w3↑
+                | "sld" r w8
+                | "sst" w8 o
 
-register r ::= "R0" | ... | "R255"
-word     w ::= 32-bit unsigned integer
-label    l ::= small_letter { letter | digit }
 operand  o ::= r | w | l
 numeric  n ::= r | w
 place    p ::= r | l
